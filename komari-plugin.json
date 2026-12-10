@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/@komari-monitor/plugin-sdk/schema/komari-plugin.schema.json",
+  "name": {
+    "zh-CN": "Server酱 MAX 通知",
+    "en": "ServerChan MAX Notifier"
+  },
+  "short": "serverchan-max",
+  "description": {
+    "zh-CN": "使用 Server酱 MAX 的 /v1/send 接口作为 Komari 通知渠道，支持标签、摘要、失败重试与限流退避。",
+    "en": "Delivers Komari notifications through ServerChan MAX (/v1/send) with tags, summaries, retries and rate-limit backoff."
+  },
+  "author": "JLHan",
+  "version": "1.0.0",
+  "url": "https://github.com/hn1318/komari-plugin-ServerMax",
+  "icon": "assets/icon.svg",
+  "komari": ">=1.4.0",
+  "entry": "script.js",
+  "permissions": {
+    "timeout": 60
+  }
+}

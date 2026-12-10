@@ -1,0 +1,79 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 已存在的版本标签，例如 v1.0.0
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # 与 CI 相同的门禁：类型、规范、单测、构建、产物冒烟测试
+      - run: npm run check
+
+      - name: 校验标签与插件版本一致
+        run: |
+          set -euo pipefail
+          VERSION="$(node -p "require('./dist/komari-plugin.json').version")"
+          REF_NAME="${{ inputs.tag || github.ref_name }}"
+          if [ "v${VERSION}" != "${REF_NAME}" ]; then
+            echo "::error::标签 ${REF_NAME} 与插件版本 v${VERSION} 不一致，先执行 npm run bump 再重新打标签"
+            exit 1
+          fi
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+          echo "TAG=v${VERSION}" >> "$GITHUB_ENV"
+
+      - name: 打包插件
+        run: npm run pack
+
+      - name: 发布 GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ASSET="release/serverchan-max-${VERSION}.zip"
+          NOTES="$(cat <<EOF
+          ### 安装
+
+          1. 下载下方 \`serverchan-max-${VERSION}.zip\`
+          2. Komari 后台 →「插件」→ 上传该 ZIP
+          3. 启用插件，在「通知设置」新增渠道并选择 **Server酱 MAX**
+          4. 填入以 \`scx-\` 开头的 SendKey，保存后发送测试通知
+
+          该插件仅声明 \`permissions.timeout = 60\`，不申请任何需要审批的权限。
+
+          ### 校验
+
+          本版本由 GitHub Actions 在 Node 22 上完成类型检查、ESLint、Prettier、单元测试与产物冒烟测试后自动构建。
+          EOF
+          )"
+          gh release create "${TAG}" "${ASSET}" \
+            --title "Server酱 MAX 通知 ${TAG}" \
+            --notes "${NOTES}" \
+            --verify-tag

@@ -1,0 +1,52 @@
+{
+  "name": "komari-plugin-servermax",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ServerChan MAX (Server酱 MAX) notification channel plugin for Komari",
+  "keywords": [
+    "komari",
+    "komari-plugin",
+    "serverchan",
+    "serverchan-max",
+    "notification"
+  ],
+  "license": "MIT",
+  "author": "JLHan",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hn1318/komari-plugin-ServerMax.git"
+  },
+  "homepage": "https://github.com/hn1318/komari-plugin-ServerMax#readme",
+  "bugs": {
+    "url": "https://github.com/hn1318/komari-plugin-ServerMax/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node scripts/test.mjs",
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/verify-bundle.mjs",
+    "pack": "npm run build && node scripts/pack.mjs",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test && npm run build && npm run verify",
+    "bump": "node scripts/bump-version.mjs",
+    "release": "npm run check && npm run pack"
+  },
+  "devDependencies": {
+    "@komari-monitor/plugin-sdk": "^1.6.1",
+    "@types/node": "^22.10.2",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.17.0",
+    "eslint-config-prettier": "^9.1.0",
+    "jszip": "^3.10.1",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0"
+  }
+}
