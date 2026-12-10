@@ -17,7 +17,7 @@
 
 ## 安装
 
-1. 到 [Releases](https://github.com/hn1318/komari-plugin-ServerMax/releases) 下载最新的 `serverchan-max-<version>.zip`。
+1. 到 [Releases](https://github.com/hn1318/komari-plugin-ServerMax/releases) 下载最新的 `serverchan-max.zip`。
 2. Komari 后台 →「插件」→ 上传该 ZIP 并启用。清单仅声明 `permissions.timeout = 60`，该字段不需要审批，不会弹权限确认。
 3. 打开「通知设置」，新增渠道并选择 **Server酱 MAX**，填入 SendKey 保存。
 4. 用页面上的测试推送验证一次。

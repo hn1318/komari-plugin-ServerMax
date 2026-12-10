@@ -10,7 +10,7 @@ export const CHANNEL_ID = "serverchan-max";
 export const CHANNEL_NAME = "Server酱 MAX";
 
 /** 插件版本，必须与 package.json / komari-plugin.json 保持一致（构建脚本会校验）。 */
-export const PLUGIN_VERSION = "1.0.0";
+export const PLUGIN_VERSION = "1.0.1";
 
 /** Server酱 MAX 标题上限，超出部分服务端会静默截断。 */
 export const MAX_TITLE_LENGTH = 100;

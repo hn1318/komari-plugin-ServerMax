@@ -10,7 +10,7 @@
     "en": "Delivers Komari notifications through ServerChan MAX (/v1/send) with tags, summaries, retries and rate-limit backoff."
   },
   "author": "JLHan",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "url": "https://github.com/hn1318/komari-plugin-ServerMax",
   "icon": "assets/icon.svg",
   "komari": ">=1.4.0",

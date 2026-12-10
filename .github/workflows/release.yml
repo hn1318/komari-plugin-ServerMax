@@ -52,16 +52,21 @@ jobs:
       - name: 打包插件
         run: npm run pack
 
+      # 插件市场的自动更新会用「仓库地址 + 最新标签 + 当前资源名」重新拼下载地址，
+      # 因此发布资产必须使用与版本号无关的稳定文件名。
+      - name: 统一资产文件名
+        run: cp "release/serverchan-max-${VERSION}.zip" release/serverchan-max.zip
+
       - name: 发布 GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          ASSET="release/serverchan-max-${VERSION}.zip"
+          ASSET="release/serverchan-max.zip"
           NOTES="$(cat <<EOF
           ### 安装
 
-          1. 下载下方 \`serverchan-max-${VERSION}.zip\`
+          1. 下载下方 \`serverchan-max.zip\`
           2. Komari 后台 →「插件」→ 上传该 ZIP
           3. 启用插件，在「通知设置」新增渠道并选择 **Server酱 MAX**
           4. 填入以 \`scx-\` 开头的 SendKey，保存后发送测试通知
